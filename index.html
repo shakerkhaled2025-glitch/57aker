@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>57aker | Chess Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-navy: #1A2533;
+            --gold-accent: #C7AE6F;
+            --ivory: #FDFCE4;
+        }
+
+        body { 
+            background: var(--dark-navy); 
+            color: #BCC2CC; 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth; 
+        }
+        
+        h1, h2, h3, .brand-font { 
+            font-family: 'Cinzel', serif; 
+            color: var(--ivory); 
+        }
+
+        .avatar-frame {
+            border: 4px solid var(--gold-accent);
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(199, 174, 111, 0.4);
+            background: #101820;
+        }
+
+        .booking-card { 
+            background: #101820;
+            border: 1px solid var(--gold-accent);
+            border-radius: 24px; 
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+        }
+
+        #booking-button-container button { 
+            font-size: 1.25rem !important; 
+            padding: 1.2rem 3rem !important; 
+            font-weight: 800 !important;
+            text-transform: uppercase !important;
+            font-family: 'Cinzel', serif !important;
+            letter-spacing: 0.1em !important;
+            background-color: var(--gold-accent) !important;
+            color: var(--dark-navy) !important;
+            border-radius: 8px !important;
+            transition: 0.3s !important;
+            border: none !important;
+        }
+
+        #booking-button-container button:hover {
+            box-shadow: 0 0 40px rgba(199, 174, 111, 0.7) !important;
+            transform: scale(1.03);
+            cursor: pointer;
+        }
+
+        .social-link { transition: 0.3s; opacity: 0.8; }
+        .social-link:hover { opacity: 1; transform: translateY(-3px); }
+        
+        .puzzle-box {
+            background: #101820;
+            border: 2px solid var(--gold-accent);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+            filter: contrast(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="brand-font text-3xl font-black tracking-widest">57<span style="color:var(--gold-accent)">AKER</span></div>
+        <div class="flex items-center gap-6">
+            <a href="https://www.instagram.com/57aker/" target="_blank" class="social-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="22" alt="Instagram">
+            </a>
+            <a href="https://www.youtube.com/@57aker-chess" target="_blank" class="social-link">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" width="26" alt="YouTube">
+            </a>
+            <div id="status-dot" class="w-3.5 h-3.5 rounded-full bg-gray-600 ml-4 border-2 border-white" title="Chess.com Status"></div>
+        </div>
+    </nav>
+<br>
+<br>
+<br>
+    <header class="max-w-4xl mx-auto px-6 pt-4 pb-12 text-center">
+        
+        <div class="mb-6 flex justify-center">
+            <div class="w-44 h-44 rounded-full overflow-hidden avatar-frame">
+                <img src="57aker-avatar.png" alt="57aker Avatar" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <h1 class="text-5xl md:text-6xl font-black mb-2 uppercase tracking-tighter">
+            CHALLENGE <span style="color:var(--gold-accent)">57AKER</span>
+        </h1>
+        
+        <p class="text-lg text-white opacity-90 mb-8">Book your slot. The game will be automatically added to my Google Calendar.</p>
+
+        <div class="booking-card p-8 md:p-12 relative overflow-hidden">
+            <div id="booking-button-container" class="flex justify-center py-6"></div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-800 flex flex-col items-center">
+                <p class="text-xs font-bold uppercase tracking-widest mb-4" style="color:var(--gold-accent)">Social Channels</p>
+                <div class="flex gap-10">
+                    <a href="https://www.youtube.com/@57aker-chess" target="_blank" class="text-white hover:text-red-500 font-bold transition">YouTube</a>
+                    <a href="https://www.instagram.com/57aker/" target="_blank" class="text-white hover:text-pink-500 font-bold transition">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+    </header>
+
+    <section class="bg-[#101820] py-20 px-6 border-t border-b border-[#C7AE6F33]">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+            
+            <div>
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-4">
+                    <span class="w-2 h-10 rounded-full" style="background-color: var(--gold-accent);"></span>
+                    Lichess Daily Puzzle
+                </h2>
+                <div class="puzzle-box">
+                    <iframe 
+                        src="https://lichess.org/training/frame?theme=brown&bg=dark" 
+                        style="width: 100%; max-width: 500px; height: 560px;" 
+                        frameborder="0" 
+                        scrolling="no">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="space-y-10">
+                <h2 class="text-3xl font-bold mb-6">Current Rating</h2>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-8 booking-card text-center">
+                        <p class="text-[12px] font-bold uppercase tracking-widest mb-2" style="color:var(--gold-accent)">Rapid</p>
+                        <h3 id="rapid-rating" class="text-5xl font-black text-white">----</h3>
+                    </div>
+                    <div class="p-8 booking-card text-center">
+                        <p class="text-[12px] font-bold uppercase tracking-widest mb-2" style="color:var(--gold-accent)">Blitz</p>
+                        <h3 id="blitz-rating" class="text-5xl font-black text-white">----</h3>
+                    </div>
+                </div>
+                <a href="https://www.chess.com/member/57aker" target="_blank" class="block w-full py-5 text-center border-2 border-gold-accent rounded-xl hover:bg-gold-accent hover:text-dark-navy transition font-bold text-white">
+                    View My Chess.com Profile ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-500 text-[10px] uppercase tracking-[0.4em]">
+        57aker • Automated Chess Booking • 2026
+    </footer>
+
+    <script>
+        async function fetchChessData() {
+            const username = '57aker';
+            try {
+                const statsRes = await fetch(`https://api.chess.com/pub/player/${username}/stats`);
+                const stats = await statsRes.json();
+                document.getElementById('rapid-rating').innerText = stats.chess_rapid?.last?.rating || 'N/A';
+                document.getElementById('blitz-rating').innerText = stats.chess_blitz?.last?.rating || 'N/A';
+
+                const profileRes = await fetch(`https://api.chess.com/pub/player/${username}`);
+                const profile = await profileRes.json();
+                const dot = document.getElementById('status-dot');
+                if(profile.player_id) dot.style.backgroundColor = '#81b64c';
+            } catch (e) {
+                console.error("API Error:", e);
+            }
+        }
+        fetchChessData();
+    </script>
+
+    <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+    <script>
+    (function() {
+      var target = document.getElementById('booking-button-container');
+      window.addEventListener('load', function() {
+        calendar.schedulingButton.load({
+          url: 'https://calendar.app.google/Wn43FCwVjbUSEyky5',
+          color: '#C7AE6F',
+          label: 'Reserve My Slot',
+          target,
+        });
+      });
+    })();
+    </script>
+</body>
+</html>
